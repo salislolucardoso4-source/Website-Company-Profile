@@ -18,7 +18,7 @@
                  data-slide-index="{{ $index }}">
                 
                 <!-- Background Blue Tech Gradient Overlay -->
-                <div class="rev-overlay" style="background: {{ $slide->bg_gradient ?: 'linear-gradient(135deg, rgba(7, 24, 48, 0.92) 0%, rgba(11, 37, 69, 0.85) 100%)' }};"></div>
+                <div class="rev-overlay" style="background: linear-gradient(135deg, rgba(124, 45, 18, 0.88) 0%, rgba(194, 65, 12, 0.78) 55%, rgba(249, 115, 22, 0.68) 100%);"></div>
 
                 <div class="container rev-content">
                     <div class="row align-items-center">
@@ -251,7 +251,7 @@
                     </p>
 
                     <!-- Lolu Philosophy Box -->
-                    <div class="glass-card p-3 mb-4" style="background: rgba(2, 132, 199, 0.08); border-left: 3px solid #0284c7;">
+                    <div class="glass-card p-3 mb-4" style="background: #fff7ed; border-left: 3px solid #f97316;">
                         <p class="text-muted small mb-0" style="line-height: 1.6;">
                             The name <strong>Lolucloud</strong> is inspired by Timorese local wisdom—<em>Lolu</em> (tradition and craftsmanship woven with high precision) combined with <em>Cloud</em> (modern cloud computing technology). This philosophy reflects our commitment to designing strong, secure technology infrastructure tailored with precision to the unique needs of the Timor-Leste market.
                         </p>
@@ -271,7 +271,7 @@
                     <div class="row g-3">
                         <!-- Vision Box -->
                         <div class="col-12">
-                            <div class="glass-card p-4" style="border-left: 3px solid #0284c7;">
+                            <div class="glass-card p-4" style="border-left: 3px solid #f97316;">
                                 <div class="d-flex align-items-center gap-2 mb-2">
                                     <i class="bi bi-eye-fill text-primary fs-5"></i>
                                     <h5 class="text-white fw-bold mb-0">Vision</h5>
@@ -488,10 +488,10 @@
             <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-4 align-items-center">
                 @foreach($clients as $c)
                     <div class="col text-center">
-                        <div class="p-3 rounded-3 bg-dark border border-secondary" style="transition: all 0.3s;" title="{{ $c->name }} ({{ $c->industry }})">
-                            <i class="bi bi-buildings fs-2 text-secondary mb-2 d-block"></i>
-                            <div class="fw-semibold text-white small text-truncate">{{ $c->name }}</div>
-                            <small class="text-muted text-truncate d-block" style="font-size: 0.7rem;">{{ $c->industry }}</small>
+                        <div class="p-3 rounded-3 shadow-sm" style="background: linear-gradient(135deg, #15803d 0%, #16a34a 100%); border: 1px solid rgba(34, 197, 94, 0.45); transition: all 0.3s ease;" title="{{ $c->name }} ({{ $c->industry }})" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 24px rgba(21,128,61,0.28)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='';">
+                            <i class="bi bi-buildings fs-2 mb-2 d-block" style="color: #bbf7d0;"></i>
+                            <div class="fw-bold small text-truncate" style="color: #ffffff;">{{ $c->name }}</div>
+                            <small class="text-truncate d-block" style="font-size: 0.72rem; color: #dcfce7;">{{ $c->industry }}</small>
                         </div>
                     </div>
                 @endforeach
@@ -659,7 +659,7 @@
     </section>
 
     <!-- INTERACTIVE CONSULTATION / QUOTE REQUEST FORM -->
-    <section class="section-py banner-blue" id="contact" style="background: linear-gradient(135deg, #071830 0%, #0b2545 60%, #0284c7 100%); border-top: 1px solid rgba(56, 189, 248, 0.25);">
+    <section class="section-py banner-blue" id="contact" style="background: linear-gradient(135deg, #9a3412 0%, #c2410c 50%, #f97316 100%); border-top: 1px solid rgba(255, 255, 255, 0.25);">
         <div class="container">
             <div class="row align-items-center g-5">
                 <div class="col-lg-5">

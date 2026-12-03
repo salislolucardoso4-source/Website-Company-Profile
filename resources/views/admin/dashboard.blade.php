@@ -5,22 +5,23 @@
 @push('styles')
 <style>
     .exec-welcome-card {
-        background: linear-gradient(135deg, #091e3a 0%, #0b2545 60%, #034078 100%);
-        border: 1px solid rgba(56, 189, 248, 0.28);
-        border-radius: 20px;
-        padding: 28px 32px;
+        background: linear-gradient(135deg, #c2410c 0%, #ea580c 52%, #f97316 100%);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 22px;
+        padding: 30px 34px;
         position: relative;
         overflow: hidden;
-        box-shadow: 0 12px 35px rgba(4, 15, 30, 0.35);
+        box-shadow: 0 16px 40px rgba(234, 88, 12, 0.28);
+        color: #ffffff;
     }
     .exec-welcome-card::before {
         content: '';
         position: absolute;
         inset: 0;
         background-image: 
-            linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
-        background-size: 20px 20px;
+            linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+        background-size: 22px 22px;
         pointer-events: none;
     }
 
@@ -32,22 +33,22 @@
         align-items: center;
         justify-content: center;
         font-size: 1.5rem;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
     }
 
     .mini-stat-chip {
-        background: rgba(14, 36, 71, 0.7);
-        border: 1px solid rgba(56, 189, 248, 0.16);
-        border-radius: 12px;
-        padding: 12px 18px;
+        background: #ffffff;
+        border: 1px solid #f1e6dc;
+        border-radius: 14px;
+        padding: 14px 18px;
         display: flex;
         align-items: center;
         gap: 12px;
+        box-shadow: 0 4px 14px rgba(124, 45, 18, 0.04);
         transition: all 0.25s ease;
     }
     .mini-stat-chip:hover {
-        background: rgba(2, 132, 199, 0.15);
-        border-color: rgba(56, 189, 248, 0.35);
+        background: #fff7ed;
+        border-color: #f97316;
         transform: translateY(-2px);
     }
 
@@ -55,7 +56,7 @@
         width: 36px;
         height: 36px;
         border-radius: 10px;
-        background: linear-gradient(135deg, #0284c7, #2563eb);
+        background: linear-gradient(135deg, #f97316, #ea580c);
         color: #fff;
         font-weight: 700;
         font-size: 0.85rem;
@@ -68,11 +69,11 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 10px 14px;
-        background: rgba(7, 24, 48, 0.6);
-        border: 1px solid rgba(56, 189, 248, 0.12);
-        border-radius: 10px;
-        font-size: 0.85rem;
+        padding: 11px 14px;
+        background: #fffaf5;
+        border: 1px solid #fed7aa;
+        border-radius: 11px;
+        font-size: 0.84rem;
     }
 </style>
 @endpush
@@ -83,10 +84,10 @@
     <div class="row align-items-center g-4 position-relative" style="z-index: 2;">
         <div class="col-lg-7">
             <div class="d-flex align-items-center gap-2 mb-2">
-                <span class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-30 px-3 py-1">
+                <span class="badge px-3 py-1" style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35); color: #ffffff;">
                     <span class="pulse-beacon-live me-1"></span> SRE Operations Center
                 </span>
-                <span class="badge bg-secondary bg-opacity-25 text-light" style="font-size: 0.75rem;">
+                <span class="badge px-3 py-1" style="background: rgba(255,255,255,0.14); color: #fff7ed; font-size: 0.75rem;">
                     {{ now()->format('l, d M Y') }}
                 </span>
             </div>
@@ -94,23 +95,23 @@
             <h2 class="display-6 fw-extrabold text-white mb-2" style="letter-spacing: -0.5px;">
                 Executive Command Center
             </h2>
-            <p class="text-light opacity-90 small mb-0" style="max-width: 620px; line-height: 1.6;">
-                Welcome back, <strong class="text-info">{{ auth()->user()->name ?? 'Administrator' }}</strong>. System infrastructure is running at <strong class="text-success">99.99% availability</strong> with active Web Audio alerts and automatic live polling enabled.
+            <p class="small mb-0" style="max-width: 620px; line-height: 1.6; color: #fff7ed;">
+                Welcome back, <strong class="text-white">{{ auth()->user()->name ?? 'Administrator' }}</strong>. System infrastructure is running at <strong class="text-white text-decoration-underline">99.99% availability</strong> with active Web Audio alerts and automatic live polling enabled.
             </p>
         </div>
 
         <div class="col-lg-5 text-lg-end">
             <div class="d-flex flex-wrap justify-content-lg-end gap-2">
-                <a href="{{ route('admin.services.create') }}" class="btn btn-sm btn-primary shadow-sm px-3 py-2 fw-semibold">
+                <a href="{{ route('admin.services.create') }}" class="btn btn-sm btn-light shadow-sm px-3 py-2 fw-bold" style="color: #ea580c;">
                     <i class="bi bi-cpu me-1"></i> New Service
                 </a>
-                <a href="{{ route('admin.portfolio.create') }}" class="btn btn-sm btn-outline-info px-3 py-2 fw-semibold text-white">
+                <a href="{{ route('admin.portfolio.create') }}" class="btn btn-sm px-3 py-2 fw-semibold" style="background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.4); color: #ffffff;">
                     <i class="bi bi-folder-plus me-1"></i> New Case Study
                 </a>
-                <a href="{{ route('admin.slides.create') }}" class="btn btn-sm btn-outline-success px-3 py-2 fw-semibold">
+                <a href="{{ route('admin.slides.create') }}" class="btn btn-sm px-3 py-2 fw-semibold" style="background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.4); color: #ffffff;">
                     <i class="bi bi-sliders me-1"></i> New Slide
                 </a>
-                <a href="{{ route('home') }}" target="_blank" class="btn btn-sm btn-outline-secondary px-3 py-2 fw-semibold text-white">
+                <a href="{{ route('home') }}" target="_blank" class="btn btn-sm px-3 py-2 fw-semibold" style="background: rgba(28,25,23,0.28); border: 1px solid rgba(255,255,255,0.3); color: #ffffff;">
                     <i class="bi bi-box-arrow-up-right me-1"></i> Live Site
                 </a>
             </div>

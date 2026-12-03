@@ -59,13 +59,13 @@
 
     /* Architecture Blueprint Canvas */
     .arch-blueprint-card {
-        background: linear-gradient(135deg, #091e3a 0%, #0b2545 100%);
-        border: 1px solid rgba(56, 189, 248, 0.25);
+        background: linear-gradient(135deg, #1c1917 0%, #431407 100%);
+        border: 1px solid rgba(249, 115, 22, 0.35);
         border-radius: 20px;
         padding: 2.2rem;
         position: relative;
         overflow: hidden;
-        box-shadow: 0 20px 45px rgba(11, 37, 69, 0.25);
+        box-shadow: 0 20px 45px rgba(124, 45, 18, 0.22);
     }
     .arch-blueprint-card::before {
         content: '';
@@ -162,13 +162,13 @@
 
     /* Enterprise SLA Metric Banner */
     .sla-banner {
-        background: linear-gradient(135deg, #0b2545 0%, #034078 100%);
+        background: linear-gradient(135deg, #c2410c 0%, #ea580c 55%, #f97316 100%);
         border-radius: 20px;
         padding: 2.5rem;
-        color: #f9f9f6;
+        color: #ffffff;
         position: relative;
         overflow: hidden;
-        border: 1px solid rgba(56, 189, 248, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.25);
     }
 </style>
 @endpush

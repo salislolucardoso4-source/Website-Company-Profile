@@ -36,32 +36,40 @@
 
     <style>
         :root {
-            /* Lolucloud Brand Colors: Dominant Blue & Putih Tulang (Bone White) */
-            --primary: #0284c7;             /* Vibrant Sky/Tech Blue */
-            --primary-light: #38bdf8;       /* Luminous Electric Blue */
-            --primary-dark: #0369a1;        /* Deep Corporate Blue */
-            --primary-royal: #1d4ed8;       /* Prestigious Royal Blue */
-            --primary-navy: #0b2545;        /* Deep Corporate Navy Blue */
-            --primary-glow: rgba(2, 132, 199, 0.28);
-            --secondary: #2563eb;           /* Modern Cloud Blue */
-            --accent-cyber: #0ea5e9;        /* Cyan Blue */
-            --accent-cloud: #60a5fa;        /* Soft Cloud Blue */
-            --accent-ice: #e0f2fe;          /* Soft Ice Blue */
+            /* Lolucloud Brand Colors: Dominant Orange & Crisp White */
+            --primary: #f97316;             /* Vibrant Tech Orange */
+            --primary-light: #fb923c;       /* Luminous Amber Orange */
+            --primary-dark: #ea580c;        /* Deep Vivid Orange */
+            --primary-royal: #c2410c;       /* Rich Burnt Orange */
+            --primary-navy: #1c1917;        /* Warm Deep Charcoal for Contrast */
+            --primary-glow: rgba(249, 115, 22, 0.34);
+            --secondary: #ea580c;           /* Deep Orange */
+            --accent-cyber: #f97316;        /* Orange Accent */
+            --accent-cloud: #fdba74;        /* Soft Peach Orange */
+            --accent-ice: #fff7ed;          /* Warm Orange Tint */
 
-            /* Putih Tulang (Bone White / Off-White) Surfaces & Backgrounds */
-            --bg-bone-main: #f9f9f6;        /* Dominant Elegant Putih Tulang */
-            --bg-bone-subtle: #f2f1ea;      /* Alternating Warm Bone White */
+            /* Bootstrap 5 Primary & Info Global Overrides */
+            --bs-primary: #f97316;
+            --bs-primary-rgb: 249, 115, 22;
+            --bs-info: #ea580c;
+            --bs-info-rgb: 234, 88, 12;
+            --bs-link-color: #ea580c;
+            --bs-link-hover-color: #c2410c;
+
+            /* Crisp Pure White & Soft Warm White Surfaces */
+            --bg-bone-main: #ffffff;        /* Dominant Crisp Pure White */
+            --bg-bone-subtle: #fffaf5;      /* Alternating Soft Warm White */
             --bg-bone-card: #ffffff;        /* Crisp Surface White */
-            --bg-bone-hover: #f5f4ed;       /* Bone White Hover */
-            --border-bone: rgba(2, 132, 199, 0.16);
-            --border-blue: rgba(2, 132, 199, 0.35);
+            --bg-bone-hover: #fff7ed;       /* Warm Orange Tint Hover */
+            --border-bone: rgba(249, 115, 22, 0.18);
+            --border-blue: rgba(249, 115, 22, 0.35);
 
             /* Typography */
-            --text-dark: #0f172a;           /* Deep Navy Slate (Primary Text) */
-            --text-navy: #0b2545;           /* Rich Navy Headings */
-            --text-muted: #526071;          /* Muted Slate */
-            --text-bone: #f9f9f6;           /* Putih Tulang (for blue/dark banners) */
-            --text-ice: #e0f2fe;            /* Pale Blue */
+            --text-dark: #1c1917;           /* Deep Warm Charcoal (Primary Text) */
+            --text-navy: #1c1917;           /* Rich Charcoal Headings */
+            --text-muted: #57534e;          /* Muted Warm Gray */
+            --text-bone: #ffffff;           /* Crisp White (for orange/dark banners) */
+            --text-ice: #ffedd5;            /* Pale Orange Tint */
         }
 
         body {
@@ -73,35 +81,36 @@
 
         /* Topbar */
         .top-bar {
-            background: #071830;
-            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+            background: linear-gradient(90deg, #9a3412 0%, #c2410c 50%, #ea580c 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
             font-size: 0.85rem;
             padding: 7px 0;
-            color: #cbd5e1;
+            color: #fff7ed;
         }
         .top-bar a {
-            color: #94b8e8;
+            color: #ffedd5;
             text-decoration: none;
             transition: color 0.2s;
         }
         .top-bar a:hover {
-            color: var(--primary-light);
+            color: #ffffff;
         }
 
-        /* Navbar */
+        /* Navbar (Crisp White with Vibrant Orange Accents) */
         .navbar-custom {
-            background: #0b2545;
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+            border-bottom: 2px solid rgba(249, 115, 22, 0.18);
             padding: 14px 0;
+            box-shadow: 0 4px 20px rgba(154, 52, 18, 0.06);
             transition: all 0.3s ease;
         }
         .navbar-brand {
             font-weight: 800;
             letter-spacing: -0.5px;
             font-size: 1.45rem;
-            color: var(--text-bone) !important;
+            color: #1c1917 !important;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -109,48 +118,55 @@
         .brand-icon {
             width: 40px;
             height: 40px;
-            background: linear-gradient(135deg, #0284c7, #2563eb);
+            background: linear-gradient(135deg, #f97316, #ea580c);
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1.25rem;
             color: #fff;
-            box-shadow: 0 0 20px rgba(2, 132, 199, 0.5);
+            box-shadow: 0 4px 16px rgba(249, 115, 22, 0.42);
+        }
+        .navbar-custom .navbar-toggler {
+            border-color: rgba(249, 115, 22, 0.35);
+            background: #fff7ed;
+        }
+        .navbar-custom .navbar-toggler-icon {
+            filter: invert(42%) sepia(93%) saturate(1800%) hue-rotate(3deg) brightness(95%) contrast(95%);
         }
         .nav-link {
-            color: #e0f2fe !important;
-            font-weight: 500;
-            font-size: 0.95rem;
-            padding: 8px 16px !important;
-            border-radius: 8px;
+            color: #292524 !important;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 8px 12px !important;
+            border-radius: 9px;
+            white-space: nowrap;
             transition: all 0.2s ease;
         }
         .nav-link:hover, .nav-link.active {
             color: #ffffff !important;
-            background: rgba(56, 189, 248, 0.18);
-            box-shadow: 0 0 15px rgba(2, 132, 199, 0.25);
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.32);
         }
         .navbar-custom .dropdown-menu {
-            background: #0c2b50;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(56, 189, 248, 0.25);
+            background: #ffffff;
+            border: 1px solid #fed7aa;
             border-radius: 12px;
             padding: 8px;
-            box-shadow: 0 15px 35px rgba(7, 24, 48, 0.4);
+            box-shadow: 0 15px 35px rgba(154, 52, 18, 0.14);
             min-width: 240px;
         }
         .navbar-custom .dropdown-item {
-            color: #cbd5e1;
+            color: #292524;
             font-size: 0.9rem;
-            border-radius: 6px;
+            font-weight: 500;
+            border-radius: 8px;
             padding: 8px 14px;
             transition: all 0.2s;
         }
         .navbar-custom .dropdown-item:hover, .navbar-custom .dropdown-item.active {
-            color: #fff;
-            background: rgba(56, 189, 248, 0.2);
+            color: #ea580c;
+            background: #fff7ed;
         }
         @media (min-width: 992px) {
             .navbar-custom .nav-item.dropdown:hover .dropdown-menu {
@@ -161,35 +177,47 @@
 
         /* Buttons */
         .btn-glow-primary {
-            background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
-            color: #fff;
-            font-weight: 600;
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            color: #fff !important;
+            font-weight: 700;
             padding: 10px 24px;
-            border-radius: 8px;
+            border-radius: 10px;
             border: none;
             box-shadow: 0 4px 20px var(--primary-glow);
             transition: all 0.3s ease;
         }
         .btn-glow-primary:hover {
-            background: linear-gradient(135deg, #0369a1 0%, #1d4ed8 100%);
-            color: #fff;
+            background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+            color: #fff !important;
             transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(2, 132, 199, 0.55);
+            box-shadow: 0 8px 25px rgba(234, 88, 12, 0.5);
         }
         .btn-glow-outline {
             background: transparent;
-            color: #38bdf8;
-            font-weight: 600;
+            color: #f97316;
+            font-weight: 700;
             padding: 10px 24px;
-            border-radius: 8px;
-            border: 1px solid rgba(56, 189, 248, 0.4);
+            border-radius: 10px;
+            border: 2px solid #f97316;
             transition: all 0.3s ease;
         }
         .btn-glow-outline:hover {
-            background: rgba(56, 189, 248, 0.12);
-            color: #fff;
-            border-color: #38bdf8;
+            background: #f97316;
+            color: #fff !important;
+            border-color: #f97316;
             transform: translateY(-2px);
+        }
+        .hero-revolution .btn-glow-outline,
+        .inner-page-hero .btn-glow-outline {
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.75) !important;
+            background: rgba(255, 255, 255, 0.12);
+        }
+        .hero-revolution .btn-glow-outline:hover,
+        .inner-page-hero .btn-glow-outline:hover {
+            background: #ffffff !important;
+            color: #ea580c !important;
+            border-color: #ffffff !important;
         }
 
         /* Full Screen / Fluid Layout System */
@@ -218,7 +246,7 @@
             min-height: calc(100vh - 45px);
             height: calc(100vh - 45px);
             overflow: hidden;
-            background-color: #071830;
+            background: linear-gradient(135deg, #7c2d12 0%, #c2410c 50%, #f97316 100%);
         }
         @media (max-width: 768px) {
             .hero-revolution {
@@ -332,7 +360,7 @@
         .rev-progress-bar {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #0284c7, #38bdf8);
+            background: linear-gradient(90deg, #f97316, #fb923c);
             transition: width 0.1s linear;
         }
 
@@ -367,9 +395,9 @@
         }
         .badge-sub {
             display: inline-block;
-            background: rgba(2, 132, 199, 0.12);
-            border: 1px solid rgba(2, 132, 199, 0.32);
-            color: #0284c7;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            color: #ea580c;
             font-size: 0.8rem;
             font-weight: 700;
             letter-spacing: 1.5px;
@@ -382,33 +410,33 @@
             font-size: 2.35rem;
             font-weight: 800;
             letter-spacing: -0.5px;
-            color: #0b2545;
+            color: #1c1917;
             margin-bottom: 16px;
         }
         .section-desc {
-            color: #475569;
+            color: #57534e;
             font-size: 1.05rem;
             max-width: 850px;
             margin: 0 auto;
         }
 
-        /* Glass Cards (Light Putih Tulang / Crisp Card with Blue Accents) */
+        /* Glass Cards (Crisp White with Vibrant Orange Accents) */
         .glass-card {
             background: #ffffff;
-            border: 1px solid rgba(2, 132, 199, 0.15);
+            border: 1px solid rgba(249, 115, 22, 0.16);
             border-radius: 16px;
             padding: 32px 28px;
-            box-shadow: 0 4px 20px rgba(11, 37, 69, 0.05);
+            box-shadow: 0 6px 22px rgba(154, 52, 18, 0.05);
             transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
             position: relative;
             overflow: hidden;
             height: auto;
-            color: #1e293b;
+            color: #1c1917;
         }
         .glass-card:hover {
             transform: translateY(-6px);
-            border-color: #0284c7;
-            box-shadow: 0 14px 35px rgba(2, 132, 199, 0.16);
+            border-color: #f97316;
+            box-shadow: 0 16px 36px rgba(249, 115, 22, 0.16);
         }
         .glass-card::before {
             content: '';
@@ -417,7 +445,7 @@
             left: 0;
             width: 100%;
             height: 3px;
-            background: linear-gradient(90deg, #0284c7, #2563eb);
+            background: linear-gradient(90deg, #f97316, #ea580c);
             opacity: 0;
             transition: opacity 0.3s;
         }
@@ -425,27 +453,27 @@
             opacity: 1;
         }
 
-        /* Adaptive Typography Overrides for Putih Tulang Sections */
+        /* Adaptive Typography Overrides for White Sections */
         .glass-card .text-white,
         .section-py .text-white,
         .tab-content .text-white {
-            color: #0b2545 !important;
+            color: #1c1917 !important;
         }
         .glass-card .text-light,
         .section-py .text-light,
         .tab-content .text-light {
-            color: #334155 !important;
+            color: #44403c !important;
         }
         .glass-card .text-muted,
         .section-py .text-muted,
         .tab-content .text-muted {
-            color: #526071 !important;
+            color: #57534e !important;
         }
         .glass-card h1, .glass-card h2, .glass-card h3, .glass-card h4, .glass-card h5, .glass-card h6 {
-            color: #0b2545;
+            color: #1c1917;
         }
 
-        /* Re-enable Putih Tulang text inside Blue/Dark Banners */
+        /* Re-enable Crisp White text inside Orange/Dark Banners */
         .hero-revolution .text-white,
         .hero-revolution h1,
         .hero-revolution .text-light,
@@ -464,8 +492,6 @@
         .footer-custom .text-muted,
         .top-bar .text-white,
         .top-bar .text-muted,
-        .navbar-custom .text-white,
-        .navbar-brand,
         .badge.bg-primary,
         .btn-glow-primary,
         .btn-glow-primary .text-white {
@@ -475,49 +501,52 @@
         .hero-revolution .text-light,
         .arch-blueprint-card .text-light,
         .sla-banner .text-light {
-            color: #f9f9f6 !important;
+            color: #fff7ed !important;
         }
         .footer-custom .text-muted {
-            color: #94b8e8 !important;
+            color: #d6d3d1 !important;
         }
 
-        /* Form Controls on Putih Tulang */
+        /* Form Controls on White */
         .form-control, .form-select {
             background-color: #ffffff !important;
-            border: 1px solid rgba(2, 132, 199, 0.25) !important;
-            color: #0f172a !important;
-            border-radius: 8px;
+            border: 1px solid #e7e5e4 !important;
+            color: #1c1917 !important;
+            border-radius: 10px;
             padding: 10px 14px;
         }
         .form-control:focus, .form-select:focus {
-            border-color: #0284c7 !important;
-            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18) !important;
+            border-color: #f97316 !important;
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2) !important;
             background-color: #ffffff !important;
-            color: #0f172a !important;
+            color: #1c1917 !important;
         }
         .form-control::placeholder {
-            color: #94a3b8 !important;
+            color: #a8a29e !important;
         }
         .form-label {
-            color: #0b2545 !important;
+            color: #1c1917 !important;
         }
 
-        /* Inner Page Hero (Deep Tech Blue with Putih Tulang) */
+        /* Inner Page Hero (Vibrant Orange Gradient with Crisp White) */
         .inner-page-hero {
-            background: linear-gradient(135deg, #071830 0%, #0b2545 60%, #0284c7 100%) !important;
-            border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+            background: linear-gradient(135deg, #9a3412 0%, #c2410c 45%, #f97316 100%) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
             position: relative;
         }
         .inner-page-hero h1 {
             color: #ffffff !important;
         }
         .inner-page-hero p.section-desc {
-            color: #e0f2fe !important;
+            color: #fff7ed !important;
         }
         .inner-page-hero .badge-sub {
-            background: rgba(56, 189, 248, 0.18);
-            border-color: rgba(56, 189, 248, 0.4);
-            color: #38bdf8;
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+        }
+        .inner-page-hero .breadcrumb a {
+            color: #ffedd5 !important;
         }
 
         /* Floating WhatsApp Button & Widget */
@@ -604,20 +633,20 @@
             width: 60px;
             height: 60px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #0284c7, #2563eb);
+            background: linear-gradient(135deg, #f97316, #ea580c);
             color: #fff;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1.8rem;
-            box-shadow: 0 6px 25px rgba(2, 132, 199, 0.45);
+            box-shadow: 0 6px 25px rgba(249, 115, 22, 0.48);
             cursor: pointer;
             transition: all 0.3s ease;
             position: relative;
         }
         .btn-chat-float:hover {
             transform: scale(1.1);
-            box-shadow: 0 8px 30px rgba(37, 99, 235, 0.65);
+            box-shadow: 0 8px 30px rgba(234, 88, 12, 0.65);
             color: #fff;
         }
         .chat-unread-badge {
@@ -657,9 +686,9 @@
             display: flex;
         }
         .chat-header {
-            background: linear-gradient(135deg, #071830, #0b2545);
+            background: linear-gradient(135deg, #c2410c, #f97316);
             padding: 16px 20px;
-            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -671,7 +700,7 @@
             display: flex;
             flex-direction: column;
             gap: 12px;
-            background: #f9f9f6;
+            background: #fffaf5;
         }
         .chat-bubble {
             max-width: 82%;
@@ -683,15 +712,15 @@
         }
         .chat-bubble.bot, .chat-bubble.agent {
             background: #ffffff;
-            color: #0f172a;
+            color: #1c1917;
             align-self: flex-start;
             border-bottom-left-radius: 3px;
-            border: 1px solid rgba(2, 132, 199, 0.15);
-            box-shadow: 0 2px 8px rgba(11, 37, 69, 0.04);
+            border: 1px solid #fed7aa;
+            box-shadow: 0 2px 8px rgba(154, 52, 18, 0.05);
         }
         .chat-bubble.visitor {
-            background: linear-gradient(135deg, #0284c7, #2563eb);
-            color: #f9f9f6;
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            color: #ffffff;
             align-self: flex-end;
             border-bottom-right-radius: 3px;
         }
@@ -704,7 +733,7 @@
         .chat-footer {
             padding: 12px 16px;
             background: #ffffff;
-            border-top: 1px solid rgba(2, 132, 199, 0.15);
+            border-top: 1px solid #fed7aa;
         }
 
         @keyframes popupFade {
@@ -712,32 +741,32 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Footer */
+        /* Footer (Deep Warm Charcoal with Vibrant Orange Accent) */
         .footer-custom {
-            background: #071830;
-            border-top: 1px solid rgba(56, 189, 248, 0.2);
+            background: #1c1917;
+            border-top: 4px solid #f97316;
             padding: 70px 0 30px;
             font-size: 0.92rem;
-            color: #cbd5e1;
+            color: #e7e5e4;
         }
         .footer-custom h5, .footer-custom h6 {
             color: #ffffff !important;
         }
         .footer-custom p.text-muted {
-            color: #94b8e8 !important;
+            color: #d6d3d1 !important;
         }
         .footer-custom a {
-            color: #cbd5e1;
+            color: #e7e5e4;
             text-decoration: none;
             transition: color 0.2s;
         }
         .footer-custom a:hover {
-            color: #38bdf8;
+            color: #fb923c;
         }
         .footer-custom .badge.bg-dark {
-            background-color: #0b2545 !important;
-            border-color: rgba(56, 189, 248, 0.3) !important;
-            color: #e0f2fe !important;
+            background-color: #292524 !important;
+            border-color: rgba(249, 115, 22, 0.4) !important;
+            color: #ffedd5 !important;
         }
     </style>
 
