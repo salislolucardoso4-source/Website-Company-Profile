@@ -141,7 +141,7 @@
 
                 <div class="mb-3 text-center p-3 rounded-3" style="background: rgba(15, 23, 42, 0.6); border: 1px dashed var(--border-color);">
                     @if(!empty($settings['site_logo']))
-                        <img src="{{ $settings['site_logo'] }}" alt="Current Logo" class="img-fluid mb-2" style="max-height: 65px; object-fit: contain;">
+                        <img src="{{ str_starts_with($settings['site_logo'], 'http') ? $settings['site_logo'] : asset(ltrim($settings['site_logo'], '/')) }}" alt="Current Logo" class="img-fluid mb-2" style="max-height: 70px; object-fit: contain;">
                         <div class="small text-success"><i class="bi bi-check-circle me-1"></i> Active custom logo loaded</div>
                         <div class="form-check d-inline-block mt-2">
                             <input class="form-check-input" type="checkbox" name="remove_logo" value="1" id="removeLogo">
@@ -182,7 +182,7 @@
 
                 <div class="mb-3 text-center p-3 rounded-3" style="background: rgba(15, 23, 42, 0.6); border: 1px dashed var(--border-color);">
                     @if(!empty($settings['site_favicon']))
-                        <img src="{{ $settings['site_favicon'] }}" alt="Current Favicon" class="mb-2" style="width: 36px; height: 36px; object-fit: contain;">
+                        <img src="{{ str_starts_with($settings['site_favicon'], 'http') ? $settings['site_favicon'] : asset(ltrim($settings['site_favicon'], '/')) }}" alt="Current Favicon" class="mb-2" style="width: 40px; height: 40px; object-fit: contain;">
                         <div class="small text-success"><i class="bi bi-check-circle me-1"></i> Active custom favicon loaded</div>
                         <div class="form-check d-inline-block mt-2">
                             <input class="form-check-input" type="checkbox" name="remove_favicon" value="1" id="removeFavicon">

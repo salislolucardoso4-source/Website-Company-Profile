@@ -9,9 +9,11 @@
 
     <!-- Dynamic Favicon -->
     @if($siteFavicon = \App\Models\Setting::get('site_favicon'))
-        <link rel="icon" href="{{ $siteFavicon }}">
+        @php $adminFavHref = str_starts_with($siteFavicon, 'http') ? $siteFavicon : asset(ltrim($siteFavicon, '/')); @endphp
+        <link rel="icon" type="image/png" href="{{ $adminFavHref }}">
+        <link rel="apple-touch-icon" href="{{ $adminFavHref }}">
     @else
-        <link rel="icon" href="/favicon.ico">
+        <link rel="icon" type="image/png" href="{{ asset('uploads/branding/lolucloud-favicon.png') }}">
     @endif
 
     <!-- Google Fonts -->
@@ -592,7 +594,7 @@
     <aside class="admin-sidebar" id="adminSidebar">
         <a href="{{ route('admin.dashboard') }}" class="sidebar-brand">
             @if($adminLogo = \App\Models\Setting::get('site_logo'))
-                <img src="{{ $adminLogo }}" alt="Logo" style="max-height: 38px; max-width: 44px; object-fit: contain;">
+                <img src="{{ str_starts_with($adminLogo, 'http') ? $adminLogo : asset(ltrim($adminLogo, '/')) }}" alt="Logo" style="height: 40px; width: auto; max-width: 56px; object-fit: contain;">
             @else
                 <div class="sidebar-brand-icon"><i class="bi bi-cpu-fill"></i></div>
             @endif

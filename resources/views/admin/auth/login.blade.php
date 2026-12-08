@@ -6,9 +6,9 @@
     <title>Admin Portal Login | {{ \App\Models\Setting::get('site_title', 'Lolucloud Enterprise') }}</title>
 
     @if($siteFavicon = \App\Models\Setting::get('site_favicon'))
-        <link rel="icon" href="{{ $siteFavicon }}">
+        <link rel="icon" type="image/png" href="{{ str_starts_with($siteFavicon, 'http') ? $siteFavicon : asset(ltrim($siteFavicon, '/')) }}">
     @else
-        <link rel="icon" href="/favicon.ico">
+        <link rel="icon" type="image/png" href="{{ asset('uploads/branding/lolucloud-favicon.png') }}">
     @endif
 
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -120,9 +120,13 @@
 
     <div class="login-card">
         <div class="text-center mb-4">
-            <div class="login-brand-emblem">
-                <i class="bi bi-shield-lock-fill"></i>
-            </div>
+            @if($loginLogo = \App\Models\Setting::get('site_logo'))
+                <img src="{{ str_starts_with($loginLogo, 'http') ? $loginLogo : asset(ltrim($loginLogo, '/')) }}" alt="Logo" style="height: 68px; width: auto; object-fit: contain;" class="mb-3">
+            @else
+                <div class="login-brand-emblem">
+                    <i class="bi bi-shield-lock-fill"></i>
+                </div>
+            @endif
             <h4 class="fw-extrabold mb-1" style="color: #1c1917; letter-spacing: -0.3px;">Enterprise Admin Portal</h4>
             <p class="small mb-2" style="color: #78716c;">Lolucloud &bull; CS Networking &bull; Salis Consulting</p>
             <span class="security-pill">

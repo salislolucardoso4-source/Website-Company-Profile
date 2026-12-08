@@ -9,9 +9,11 @@
 
     <!-- Dynamic Favicon -->
     @if($siteFavicon = \App\Models\Setting::get('site_favicon'))
-        <link rel="icon" href="{{ $siteFavicon }}">
+        @php $favHref = str_starts_with($siteFavicon, 'http') ? $siteFavicon : asset(ltrim($siteFavicon, '/')); @endphp
+        <link rel="icon" type="image/png" href="{{ $favHref }}">
+        <link rel="apple-touch-icon" href="{{ $favHref }}">
     @else
-        <link rel="icon" href="/favicon.ico">
+        <link rel="icon" type="image/png" href="{{ asset('uploads/branding/lolucloud-favicon.png') }}">
     @endif
     <meta name="description" content="@yield('meta_description', \App\Models\Setting::get('seo_description', 'Enterprise Software Development, Penetration Testing, Cisco/Fortinet Networking, and Managed Kubernetes Cloud.'))">
     <meta name="keywords" content="@yield('meta_keywords', \App\Models\Setting::get('seo_keywords', 'software development, cybersecurity, penetration testing, cloud hosting, timor-leste, indonesia, kubernetes, lolucloud, cs networking, salis consulting'))">
@@ -880,7 +882,12 @@
         <div class="container">
             <a class="navbar-brand" href="{{ route('home') }}">
                 @if($siteLogo = \App\Models\Setting::get('site_logo'))
-                    <img src="{{ $siteLogo }}" alt="{{ \App\Models\Setting::get('site_title', 'Lolucloud') }}" style="max-height: 42px; max-width: 180px; object-fit: contain;">
+                    @php $logoSrc = str_starts_with($siteLogo, 'http') ? $siteLogo : asset(ltrim($siteLogo, '/')); @endphp
+                    <img src="{{ $logoSrc }}" alt="{{ \App\Models\Setting::get('site_title', 'Lolucloud') }}" style="height: 44px; width: auto; max-width: 160px; object-fit: contain;">
+                    <div>
+                        <div style="line-height: 1.15;">{{ \App\Models\Setting::get('site_title', 'LOLUCLOUD TECH') }}</div>
+                        <div style="font-size: 0.64rem; color: #78716c; letter-spacing: 0.9px; font-weight: 600;">{{ \App\Models\Setting::get('site_tagline', 'ENTERPRISE IT & CLOUD') }}</div>
+                    </div>
                 @else
                     <div class="brand-icon">
                         <i class="bi bi-cpu-fill"></i>
@@ -1123,9 +1130,13 @@
                 <!-- Col 1: Brand & Overview -->
                 <div class="col-lg-4 col-md-6">
                     <div class="d-flex align-items-center gap-2 mb-3">
-                        <div class="brand-icon" style="width: 36px; height: 36px; font-size: 1.1rem;">
-                            <i class="bi bi-cpu-fill"></i>
-                        </div>
+                        @if($footerLogo = \App\Models\Setting::get('site_logo'))
+                            <img src="{{ str_starts_with($footerLogo, 'http') ? $footerLogo : asset(ltrim($footerLogo, '/')) }}" alt="{{ \App\Models\Setting::get('footer_col1_title', 'LOLUCLOUD TECH') }}" style="height: 42px; width: auto; object-fit: contain;">
+                        @else
+                            <div class="brand-icon" style="width: 36px; height: 36px; font-size: 1.1rem;">
+                                <i class="bi bi-cpu-fill"></i>
+                            </div>
+                        @endif
                         <h5 class="mb-0 text-white fw-bold">{{ \App\Models\Setting::get('footer_col1_title', 'LOLUCLOUD TECH') }}</h5>
                     </div>
                     <p class="text-muted pe-lg-3" style="font-size: 0.9rem; line-height: 1.6;">
