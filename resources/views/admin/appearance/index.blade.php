@@ -30,6 +30,103 @@
 <form action="{{ route('admin.appearance.update') }}" method="POST" enctype="multipart/form-data">
     @csrf
 
+    <!-- 0. DYNAMIC WEBSITE THEME COLOR PICKER -->
+    <div class="admin-card mb-4" style="border-left: 4px solid var(--primary);">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 border-bottom border-secondary pb-2">
+            <div>
+                <h5 class="text-white fw-bold mb-0">
+                    <i class="bi bi-palette2 text-primary me-2"></i> Website Theme Colors
+                </h5>
+                <small class="text-muted">Pilih preset 1-klik atau atur warna kustom untuk mengubah warna Frontpage & Admin Panel secara langsung.</small>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="applyThemePreset('#f97316','#ea580c','#9a3412','#fff7ed','#ffffff','#1c1917')">
+                <i class="bi bi-arrow-counterclockwise me-1"></i> Reset Orange Default
+            </button>
+        </div>
+
+        <!-- 1-Click Color Presets -->
+        <div class="mb-4">
+            <label class="form-label text-light small fw-bold d-block mb-2">Preset Tema Cepat (1-Klik)</label>
+            <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-2 px-3 py-2" onclick="applyThemePreset('#f97316','#ea580c','#9a3412','#fff7ed','#ffffff','#1c1917')">
+                    <span class="rounded-circle d-inline-block" style="width:14px;height:14px;background:#f97316;"></span> Orange &amp; White
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-2 px-3 py-2" onclick="applyThemePreset('#0284c7','#2563eb','#0b2545','#f0f9ff','#f9f9f6','#071830')">
+                    <span class="rounded-circle d-inline-block" style="width:14px;height:14px;background:#0284c7;"></span> Corporate Blue
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-2 px-3 py-2" onclick="applyThemePreset('#16a34a','#15803d','#14532d','#f0fdf4','#ffffff','#052e16')">
+                    <span class="rounded-circle d-inline-block" style="width:14px;height:14px;background:#16a34a;"></span> Emerald Green
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-2 px-3 py-2" onclick="applyThemePreset('#4f46e5','#4338ca','#1e1b4b','#eef2ff','#ffffff','#0f172a')">
+                    <span class="rounded-circle d-inline-block" style="width:14px;height:14px;background:#4f46e5;"></span> Royal Indigo
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-2 px-3 py-2" onclick="applyThemePreset('#dc2626','#b91c1c','#7f1d1d','#fef2f2','#ffffff','#1c1917')">
+                    <span class="rounded-circle d-inline-block" style="width:14px;height:14px;background:#dc2626;"></span> Crimson Red
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-2 px-3 py-2" onclick="applyThemePreset('#0d9488','#0f766e','#134e4a','#f0fdfa','#ffffff','#042f2e')">
+                    <span class="rounded-circle d-inline-block" style="width:14px;height:14px;background:#0d9488;"></span> Teal Cyber
+                </button>
+            </div>
+        </div>
+
+        <!-- 6 Color Pickers -->
+        <div class="row g-3 mb-3">
+            <div class="col-md-4 col-sm-6">
+                <label class="form-label text-light small fw-bold">Primary Color (Warna Utama)</label>
+                <div class="input-group">
+                    <input type="color" id="picker_theme_primary" class="form-control form-control-color" value="{{ old('theme_primary', $settings['theme_primary']) }}" oninput="syncColorHex('theme_primary', this.value)" style="max-width: 54px; padding: 4px;">
+                    <input type="text" name="theme_primary" id="hex_theme_primary" class="form-control font-monospace" value="{{ old('theme_primary', $settings['theme_primary']) }}" oninput="syncColorPicker('theme_primary', this.value)">
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <label class="form-label text-light small fw-bold">Secondary / Hover Color</label>
+                <div class="input-group">
+                    <input type="color" id="picker_theme_secondary" class="form-control form-control-color" value="{{ old('theme_secondary', $settings['theme_secondary']) }}" oninput="syncColorHex('theme_secondary', this.value)" style="max-width: 54px; padding: 4px;">
+                    <input type="text" name="theme_secondary" id="hex_theme_secondary" class="form-control font-monospace" value="{{ old('theme_secondary', $settings['theme_secondary']) }}" oninput="syncColorPicker('theme_secondary', this.value)">
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <label class="form-label text-light small fw-bold">Dark Accent (Topbar &amp; Hero)</label>
+                <div class="input-group">
+                    <input type="color" id="picker_theme_dark" class="form-control form-control-color" value="{{ old('theme_dark', $settings['theme_dark']) }}" oninput="syncColorHex('theme_dark', this.value)" style="max-width: 54px; padding: 4px;">
+                    <input type="text" name="theme_dark" id="hex_theme_dark" class="form-control font-monospace" value="{{ old('theme_dark', $settings['theme_dark']) }}" oninput="syncColorPicker('theme_dark', this.value)">
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <label class="form-label text-light small fw-bold">Soft Accent Tint</label>
+                <div class="input-group">
+                    <input type="color" id="picker_theme_soft" class="form-control form-control-color" value="{{ old('theme_soft', $settings['theme_soft']) }}" oninput="syncColorHex('theme_soft', this.value)" style="max-width: 54px; padding: 4px;">
+                    <input type="text" name="theme_soft" id="hex_theme_soft" class="form-control font-monospace" value="{{ old('theme_soft', $settings['theme_soft']) }}" oninput="syncColorPicker('theme_soft', this.value)">
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <label class="form-label text-light small fw-bold">Page Background Color</label>
+                <div class="input-group">
+                    <input type="color" id="picker_theme_bg" class="form-control form-control-color" value="{{ old('theme_bg', $settings['theme_bg']) }}" oninput="syncColorHex('theme_bg', this.value)" style="max-width: 54px; padding: 4px;">
+                    <input type="text" name="theme_bg" id="hex_theme_bg" class="form-control font-monospace" value="{{ old('theme_bg', $settings['theme_bg']) }}" oninput="syncColorPicker('theme_bg', this.value)">
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <label class="form-label text-light small fw-bold">Footer Background Color</label>
+                <div class="input-group">
+                    <input type="color" id="picker_theme_footer_bg" class="form-control form-control-color" value="{{ old('theme_footer_bg', $settings['theme_footer_bg']) }}" oninput="syncColorHex('theme_footer_bg', this.value)" style="max-width: 54px; padding: 4px;">
+                    <input type="text" name="theme_footer_bg" id="hex_theme_footer_bg" class="form-control font-monospace" value="{{ old('theme_footer_bg', $settings['theme_footer_bg']) }}" oninput="syncColorPicker('theme_footer_bg', this.value)">
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Color Preview Strip -->
+        <div id="themeLivePreview" class="p-3 rounded-3 d-flex flex-wrap align-items-center justify-content-between gap-3" style="background: linear-gradient(135deg, {{ $settings['theme_dark'] }} 0%, {{ $settings['theme_secondary'] }} 50%, {{ $settings['theme_primary'] }} 100%); color: #ffffff;">
+            <div>
+                <div class="fw-bold small"><i class="bi bi-stars me-1"></i> Live Theme Gradient Preview</div>
+                <div class="opacity-75" style="font-size: 0.76rem;">Klik "Save Appearance Changes" di bawah untuk menerapkan warna ke seluruh website.</div>
+            </div>
+            <span class="badge bg-white px-3 py-2 fw-bold" id="themePreviewBadge" style="color: {{ $settings['theme_secondary'] }};">
+                Active Theme
+            </span>
+        </div>
+    </div>
+
     <div class="row g-4">
         <!-- Left: Logo & Favicon Management -->
         <div class="col-lg-6">
@@ -188,4 +285,43 @@
         </div>
     </div>
 </form>
+
+@push('scripts')
+<script>
+    function syncColorHex(key, val) {
+        document.getElementById('hex_' + key).value = val;
+        updateThemePreview();
+    }
+    function syncColorPicker(key, val) {
+        if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+            document.getElementById('picker_' + key).value = val;
+            updateThemePreview();
+        }
+    }
+    function applyThemePreset(primary, secondary, dark, soft, bg, footerBg) {
+        const map = {
+            theme_primary: primary,
+            theme_secondary: secondary,
+            theme_dark: dark,
+            theme_soft: soft,
+            theme_bg: bg,
+            theme_footer_bg: footerBg
+        };
+        Object.entries(map).forEach(([k, v]) => {
+            document.getElementById('picker_' + k).value = v;
+            document.getElementById('hex_' + k).value = v;
+        });
+        updateThemePreview();
+    }
+    function updateThemePreview() {
+        const p = document.getElementById('hex_theme_primary').value;
+        const s = document.getElementById('hex_theme_secondary').value;
+        const d = document.getElementById('hex_theme_dark').value;
+        const box = document.getElementById('themeLivePreview');
+        const badge = document.getElementById('themePreviewBadge');
+        if (box) box.style.background = `linear-gradient(135deg, ${d} 0%, ${s} 50%, ${p} 100%)`;
+        if (badge) badge.style.color = s;
+    }
+</script>
+@endpush
 @endsection

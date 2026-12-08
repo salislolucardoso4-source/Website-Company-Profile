@@ -18,7 +18,7 @@
                  data-slide-index="{{ $index }}">
                 
                 <!-- Background Blue Tech Gradient Overlay -->
-                <div class="rev-overlay" style="background: linear-gradient(135deg, rgba(124, 45, 18, 0.88) 0%, rgba(194, 65, 12, 0.78) 55%, rgba(249, 115, 22, 0.68) 100%);"></div>
+                <div class="rev-overlay" style="background: linear-gradient(135deg, var(--theme-dark) 0%, var(--primary-dark) 55%, var(--primary) 100%); opacity: 0.82;"></div>
 
                 <div class="container rev-content">
                     <div class="row align-items-center">
@@ -659,7 +659,7 @@
     </section>
 
     <!-- INTERACTIVE CONSULTATION / QUOTE REQUEST FORM -->
-    <section class="section-py banner-blue" id="contact" style="background: linear-gradient(135deg, #9a3412 0%, #c2410c 50%, #f97316 100%); border-top: 1px solid rgba(255, 255, 255, 0.25);">
+    <section class="section-py banner-blue" id="contact" style="background: linear-gradient(135deg, var(--theme-dark) 0%, var(--primary-dark) 50%, var(--primary) 100%); border-top: 1px solid rgba(255, 255, 255, 0.25);">
         <div class="container">
             <div class="row align-items-center g-5">
                 <div class="col-lg-5">

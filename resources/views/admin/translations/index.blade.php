@@ -11,8 +11,17 @@
 </div>
 
 <!-- LIVE TRANSLATION TESTER -->
-<div class="admin-card mb-4" style="border-left: 4px solid #0284c7;">
-    <h5 class="text-white fw-bold mb-3"><i class="bi bi-cpu text-info me-2"></i> Live Google Translation Test Console</h5>
+<div class="admin-card mb-4" style="border-left: 4px solid #f97316;">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h5 class="text-white fw-bold mb-0"><i class="bi bi-translate text-primary me-2"></i> Live Google Translation Test Console</h5>
+        <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-primary bg-opacity-15 text-primary d-inline-flex align-items-center gap-1 px-2 py-1"><x-flag-icon code="en" :width="16" :height="11" /> EN</span>
+            <i class="bi bi-arrow-right text-muted small"></i>
+            <span class="badge bg-secondary bg-opacity-15 text-dark d-inline-flex align-items-center gap-1 px-2 py-1"><x-flag-icon code="tet" :width="16" :height="11" /> TET</span>
+            <span class="badge bg-secondary bg-opacity-15 text-dark d-inline-flex align-items-center gap-1 px-2 py-1"><x-flag-icon code="pt" :width="16" :height="11" /> PT</span>
+            <span class="badge bg-secondary bg-opacity-15 text-dark d-inline-flex align-items-center gap-1 px-2 py-1"><x-flag-icon code="id" :width="16" :height="11" /> ID</span>
+        </div>
+    </div>
     <form id="translateTestForm" onsubmit="runTranslationTest(event)" class="row g-3">
         <div class="col-md-5">
             <label class="form-label text-light small fw-bold">English Source Text</label>
@@ -48,11 +57,19 @@
 <div class="admin-card">
     <div class="d-flex align-items-center justify-content-between mb-3 border-bottom border-secondary pb-3">
         <h5 class="text-white fw-bold mb-0">Cached Database Translations (Zero-Redundancy)</h5>
-        <div class="d-flex gap-2">
-            <a href="{{ route('admin.translations.index') }}" class="btn btn-sm {{ empty($targetLocale) ? 'btn-primary' : 'btn-outline-secondary text-white' }}">All Locales</a>
-            <a href="{{ route('admin.translations.index', ['locale' => 'tet']) }}" class="btn btn-sm {{ $targetLocale === 'tet' ? 'btn-primary' : 'btn-outline-secondary text-white' }}">Tetun</a>
-            <a href="{{ route('admin.translations.index', ['locale' => 'pt']) }}" class="btn btn-sm {{ $targetLocale === 'pt' ? 'btn-primary' : 'btn-outline-secondary text-white' }}">Português</a>
-            <a href="{{ route('admin.translations.index', ['locale' => 'id']) }}" class="btn btn-sm {{ $targetLocale === 'id' ? 'btn-primary' : 'btn-outline-secondary text-white' }}">Indonesian</a>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ route('admin.translations.index') }}" class="btn btn-sm d-inline-flex align-items-center gap-2 {{ empty($targetLocale) ? 'btn-primary' : 'btn-outline-secondary' }}">
+                <i class="bi bi-globe2"></i> All Locales
+            </a>
+            <a href="{{ route('admin.translations.index', ['locale' => 'tet']) }}" class="btn btn-sm d-inline-flex align-items-center gap-2 {{ $targetLocale === 'tet' ? 'btn-primary' : 'btn-outline-secondary' }}">
+                <x-flag-icon code="tet" :width="18" :height="13" /> Tetun
+            </a>
+            <a href="{{ route('admin.translations.index', ['locale' => 'pt']) }}" class="btn btn-sm d-inline-flex align-items-center gap-2 {{ $targetLocale === 'pt' ? 'btn-primary' : 'btn-outline-secondary' }}">
+                <x-flag-icon code="pt" :width="18" :height="13" /> Português
+            </a>
+            <a href="{{ route('admin.translations.index', ['locale' => 'id']) }}" class="btn btn-sm d-inline-flex align-items-center gap-2 {{ $targetLocale === 'id' ? 'btn-primary' : 'btn-outline-secondary' }}">
+                <x-flag-icon code="id" :width="18" :height="13" /> Indonesian
+            </a>
         </div>
     </div>
 
@@ -72,7 +89,10 @@
                 @forelse($translations as $t)
                     <tr>
                         <td>
-                            <span class="badge bg-dark border border-secondary text-info text-uppercase">{{ $t->target_locale }}</span>
+                            <span class="badge bg-primary bg-opacity-15 border border-primary border-opacity-30 text-primary text-uppercase d-inline-flex align-items-center gap-2 px-2 py-1">
+                                <x-flag-icon :code="$t->target_locale" :width="18" :height="13" />
+                                <span>{{ $t->target_locale }}</span>
+                            </span>
                         </td>
                         <td>
                             <div class="text-light small text-truncate" style="max-width: 280px;" title="{{ $t->source_text }}">

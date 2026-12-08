@@ -26,6 +26,13 @@ class AppearanceController extends Controller
             'social_facebook' => Setting::get('social_facebook', 'https://facebook.com/lolucloud'),
             'social_instagram' => Setting::get('social_instagram', 'https://instagram.com/lolucloud'),
             'social_youtube' => Setting::get('social_youtube', 'https://youtube.com/@lolucloud'),
+            // Dynamic Theme Colors
+            'theme_primary' => Setting::get('theme_primary', '#f97316'),
+            'theme_secondary' => Setting::get('theme_secondary', '#ea580c'),
+            'theme_dark' => Setting::get('theme_dark', '#9a3412'),
+            'theme_soft' => Setting::get('theme_soft', '#fff7ed'),
+            'theme_bg' => Setting::get('theme_bg', '#ffffff'),
+            'theme_footer_bg' => Setting::get('theme_footer_bg', '#1c1917'),
         ];
 
         return view('admin.appearance.index', compact('settings'));
@@ -46,6 +53,12 @@ class AppearanceController extends Controller
             'social_youtube' => ['nullable', 'string', 'max:255'],
             'logo_file' => ['nullable', 'image', 'mimes:png,jpg,jpeg,svg,webp', 'max:3072'],
             'favicon_file' => ['nullable', 'mimes:ico,png,svg,jpg,jpeg', 'max:1024'],
+            'theme_primary' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            'theme_secondary' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            'theme_dark' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            'theme_soft' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            'theme_bg' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'],
+            'theme_footer_bg' => ['nullable', 'regex:/^#[0-9a-fA-F]{6}$/'],
         ]);
 
         $brandingDir = public_path('uploads/branding');
@@ -63,6 +76,14 @@ class AppearanceController extends Controller
         Setting::set('social_facebook', $request->input('social_facebook', 'https://facebook.com/lolucloud'), 'appearance');
         Setting::set('social_instagram', $request->input('social_instagram', 'https://instagram.com/lolucloud'), 'appearance');
         Setting::set('social_youtube', $request->input('social_youtube', 'https://youtube.com/@lolucloud'), 'appearance');
+
+        // 1b. Dynamic Theme Colors
+        if ($request->filled('theme_primary')) Setting::set('theme_primary', $request->input('theme_primary'), 'appearance');
+        if ($request->filled('theme_secondary')) Setting::set('theme_secondary', $request->input('theme_secondary'), 'appearance');
+        if ($request->filled('theme_dark')) Setting::set('theme_dark', $request->input('theme_dark'), 'appearance');
+        if ($request->filled('theme_soft')) Setting::set('theme_soft', $request->input('theme_soft'), 'appearance');
+        if ($request->filled('theme_bg')) Setting::set('theme_bg', $request->input('theme_bg'), 'appearance');
+        if ($request->filled('theme_footer_bg')) Setting::set('theme_footer_bg', $request->input('theme_footer_bg'), 'appearance');
 
         // 2. Logo Handling
         if ($request->hasFile('logo_file')) {

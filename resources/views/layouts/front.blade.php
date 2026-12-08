@@ -34,49 +34,77 @@
     <!-- FontAwesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+    @php
+        $themePrimary   = \App\Models\Setting::get('theme_primary', '#f97316');
+        $themeSecondary = \App\Models\Setting::get('theme_secondary', '#ea580c');
+        $themeDark      = \App\Models\Setting::get('theme_dark', '#9a3412');
+        $themeSoft      = \App\Models\Setting::get('theme_soft', '#fff7ed');
+        $themeBg        = \App\Models\Setting::get('theme_bg', '#ffffff');
+        $themeFooterBg  = \App\Models\Setting::get('theme_footer_bg', '#1c1917');
+        $hexToRgb = function ($hex) {
+            $hex = ltrim((string) $hex, '#');
+            if (strlen($hex) !== 6) return '249, 115, 22';
+            return hexdec(substr($hex, 0, 2)) . ', ' . hexdec(substr($hex, 2, 2)) . ', ' . hexdec(substr($hex, 4, 2));
+        };
+        $themePrimaryRgb   = $hexToRgb($themePrimary);
+        $themeSecondaryRgb = $hexToRgb($themeSecondary);
+        $themeDarkRgb      = $hexToRgb($themeDark);
+    @endphp
     <style>
         :root {
-            /* Lolucloud Brand Colors: Dominant Orange & Crisp White */
-            --primary: #f97316;             /* Vibrant Tech Orange */
-            --primary-light: #fb923c;       /* Luminous Amber Orange */
-            --primary-dark: #ea580c;        /* Deep Vivid Orange */
-            --primary-royal: #c2410c;       /* Rich Burnt Orange */
-            --primary-navy: #1c1917;        /* Warm Deep Charcoal for Contrast */
-            --primary-glow: rgba(249, 115, 22, 0.34);
-            --secondary: #ea580c;           /* Deep Orange */
-            --accent-cyber: #f97316;        /* Orange Accent */
-            --accent-cloud: #fdba74;        /* Soft Peach Orange */
-            --accent-ice: #fff7ed;          /* Warm Orange Tint */
+            /* Dynamic Brand Colors (Managed via Admin > Appearance & Branding) */
+            --primary: {{ $themePrimary }};
+            --primary-light: {{ $themePrimary }};
+            --primary-dark: {{ $themeSecondary }};
+            --primary-royal: {{ $themeDark }};
+            --theme-dark: {{ $themeDark }};
+            --theme-footer-bg: {{ $themeFooterBg }};
+            --primary-navy: #1c1917;
+            --primary-glow: rgba({{ $themePrimaryRgb }}, 0.34);
+            --secondary: {{ $themeSecondary }};
+            --accent-cyber: {{ $themePrimary }};
+            --accent-cloud: {{ $themePrimary }};
+            --accent-ice: {{ $themeSoft }};
 
             /* Bootstrap 5 Primary & Info Global Overrides */
-            --bs-primary: #f97316;
-            --bs-primary-rgb: 249, 115, 22;
-            --bs-info: #ea580c;
-            --bs-info-rgb: 234, 88, 12;
-            --bs-link-color: #ea580c;
-            --bs-link-hover-color: #c2410c;
+            --bs-primary: {{ $themePrimary }};
+            --bs-primary-rgb: {{ $themePrimaryRgb }};
+            --bs-info: {{ $themeSecondary }};
+            --bs-info-rgb: {{ $themeSecondaryRgb }};
+            --bs-link-color: {{ $themeSecondary }};
+            --bs-link-hover-color: {{ $themeDark }};
 
-            /* Crisp Pure White & Soft Warm White Surfaces */
-            --bg-bone-main: #ffffff;        /* Dominant Crisp Pure White */
-            --bg-bone-subtle: #fffaf5;      /* Alternating Soft Warm White */
-            --bg-bone-card: #ffffff;        /* Crisp Surface White */
-            --bg-bone-hover: #fff7ed;       /* Warm Orange Tint Hover */
-            --border-bone: rgba(249, 115, 22, 0.18);
-            --border-blue: rgba(249, 115, 22, 0.35);
+            /* Page & Card Surfaces */
+            --bg-bone-main: {{ $themeBg }};
+            --bg-bone-subtle: {{ $themeSoft }};
+            --bg-bone-card: #ffffff;
+            --bg-bone-hover: {{ $themeSoft }};
+            --border-bone: rgba({{ $themePrimaryRgb }}, 0.18);
+            --border-blue: rgba({{ $themePrimaryRgb }}, 0.35);
 
             /* Typography */
-            --text-dark: #1c1917;           /* Deep Warm Charcoal (Primary Text) */
-            --text-navy: #1c1917;           /* Rich Charcoal Headings */
-            --text-muted: #57534e;          /* Muted Warm Gray */
-            --text-bone: #ffffff;           /* Crisp White (for orange/dark banners) */
-            --text-ice: #ffedd5;            /* Pale Orange Tint */
+            --text-dark: #1c1917;
+            --text-navy: #1c1917;
+            --text-muted: #57534e;
+            --text-bone: #ffffff;
+            --text-ice: {{ $themeSoft }};
         }
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: var(--bg-bone-main);
             color: var(--text-dark);
-            overflow-x: hidden;
+            overflow-x: clip;
+        }
+
+        /* Sticky Header Wrapper (Locks both Topbar & Main Navbar on scroll) */
+        .site-header-sticky {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            z-index: 1030;
         }
 
         /* Topbar */
@@ -224,7 +252,7 @@
         html, body {
             width: 100%;
             max-width: 100%;
-            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         .container, 
@@ -768,12 +796,31 @@
             border-color: rgba(249, 115, 22, 0.4) !important;
             color: #ffedd5 !important;
         }
+        /* Dynamic Theme Overrides for Gradients & Accents */
+        .top-bar { background: linear-gradient(90deg, var(--theme-dark) 0%, var(--primary-dark) 50%, var(--primary) 100%) !important; }
+        .brand-icon, .btn-glow-primary, .nav-link:hover, .nav-link.active, .btn-chat-float, .chat-bubble.visitor {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%) !important;
+        }
+        .btn-glow-primary:hover { background: linear-gradient(135deg, var(--primary-dark) 0%, var(--theme-dark) 100%) !important; }
+        .btn-glow-outline { color: var(--primary); border-color: var(--primary); }
+        .btn-glow-outline:hover { background: var(--primary); border-color: var(--primary); }
+        .badge-sub { background: var(--accent-ice); border-color: var(--border-blue); color: var(--primary-dark); }
+        .glass-card { border-color: var(--border-bone); }
+        .glass-card:hover { border-color: var(--primary); }
+        .glass-card::before { background: linear-gradient(90deg, var(--primary), var(--primary-dark)); }
+        .inner-page-hero, .hero-revolution { background: linear-gradient(135deg, var(--theme-dark) 0%, var(--primary-dark) 48%, var(--primary) 100%) !important; }
+        .rev-progress-bar { background: linear-gradient(90deg, var(--primary), var(--primary-dark)); }
+        .chat-header { background: linear-gradient(135deg, var(--theme-dark), var(--primary)) !important; }
+        .footer-custom { background: var(--theme-footer-bg) !important; border-top-color: var(--primary) !important; }
+        .footer-custom a:hover { color: var(--primary) !important; }
     </style>
 
     @stack('styles')
 </head>
 <body>
 
+    <!-- STICKY SITE HEADER (TOPBAR + MAIN NAVBAR) -->
+    <header class="site-header-sticky">
     <!-- TOPBAR -->
     <div class="top-bar d-none d-md-block">
         <div class="container d-flex justify-content-between align-items-center">
@@ -806,15 +853,19 @@
 
                 <!-- Language Switcher -->
                 <div class="dropdown ms-2">
-                    <button class="btn btn-sm btn-outline-secondary dropdown-toggle text-white py-0 px-2" type="button" data-bs-toggle="dropdown">
-                        {{ $supportedLocales[$currentLocale]['flag'] ?? '🌐' }} {{ $supportedLocales[$currentLocale]['short'] ?? 'EN' }}
+                    <button class="btn btn-sm dropdown-toggle text-white py-1 px-2 d-inline-flex align-items-center gap-2 rounded-pill" type="button" data-bs-toggle="dropdown" style="background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.35); font-size: 0.78rem; font-weight: 600;">
+                        <x-flag-icon :code="$currentLocale ?? 'en'" :width="18" :height="13" />
+                        <span>{{ $supportedLocales[$currentLocale]['short'] ?? 'EN' }}</span>
                     </button>
-                    <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end shadow">
+                    <ul class="dropdown-menu dropdown-menu-end shadow-lg border" style="background: #ffffff; border-color: #fed7aa !important; border-radius: 12px; padding: 6px; min-width: 195px; z-index: 1060;">
                         @foreach($supportedLocales as $code => $info)
                             <li>
-                                <a class="dropdown-item d-flex align-items-center justify-content-between {{ $currentLocale == $code ? 'active' : '' }}" href="{{ route('locale.switch', $code) }}">
-                                    <span>{{ $info['flag'] }} {{ $info['name'] }}</span>
-                                    <small class="text-muted ms-2">{{ $info['short'] }}</small>
+                                <a class="dropdown-item d-flex align-items-center justify-content-between rounded-2 py-2 px-3 {{ $currentLocale == $code ? 'active fw-bold' : '' }}" href="{{ route('locale.switch', $code) }}" style="{{ $currentLocale == $code ? 'background: linear-gradient(135deg, #f97316, #ea580c); color: #ffffff;' : 'color: #1c1917;' }}">
+                                    <span class="d-inline-flex align-items-center gap-2">
+                                        <x-flag-icon :code="$code" :width="20" :height="14" />
+                                        <span>{{ $info['name'] }}</span>
+                                    </span>
+                                    <small class="ms-2 fw-semibold" style="font-size: 0.72rem; {{ $currentLocale == $code ? 'color: #ffedd5;' : 'color: #78716c;' }}">{{ $info['short'] }}</small>
                                 </a>
                             </li>
                         @endforeach
@@ -825,7 +876,7 @@
     </div>
 
     <!-- MAIN NAVBAR -->
-    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light navbar-custom">
         <div class="container">
             <a class="navbar-brand" href="{{ route('home') }}">
                 @if($siteLogo = \App\Models\Setting::get('site_logo'))
@@ -934,14 +985,16 @@
                 <div class="d-flex align-items-center gap-2">
                     <!-- Mobile Language Switcher -->
                     <div class="dropdown d-md-none me-2">
-                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle text-white" type="button" data-bs-toggle="dropdown">
-                            {{ $supportedLocales[$currentLocale]['flag'] ?? '🌐' }} {{ $supportedLocales[$currentLocale]['short'] ?? 'EN' }}
+                        <button class="btn btn-sm dropdown-toggle d-inline-flex align-items-center gap-1 rounded-pill" type="button" data-bs-toggle="dropdown" style="background: #fff7ed; border: 1px solid #fed7aa; color: #ea580c; font-weight: 600;">
+                            <x-flag-icon :code="$currentLocale ?? 'en'" :width="18" :height="13" />
+                            <span>{{ $supportedLocales[$currentLocale]['short'] ?? 'EN' }}</span>
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                        <ul class="dropdown-menu dropdown-menu-end shadow border" style="background: #ffffff; border-color: #fed7aa !important; border-radius: 12px; padding: 6px;">
                             @foreach($supportedLocales as $code => $info)
                                 <li>
-                                    <a class="dropdown-item {{ $currentLocale == $code ? 'active' : '' }}" href="{{ route('locale.switch', $code) }}">
-                                        {{ $info['flag'] }} {{ $info['name'] }}
+                                    <a class="dropdown-item d-flex align-items-center gap-2 rounded-2 py-2 px-3 {{ $currentLocale == $code ? 'active fw-bold' : '' }}" href="{{ route('locale.switch', $code) }}" style="{{ $currentLocale == $code ? 'background: linear-gradient(135deg, #f97316, #ea580c); color: #ffffff;' : 'color: #1c1917;' }}">
+                                        <x-flag-icon :code="$code" :width="20" :height="14" />
+                                        <span>{{ $info['name'] }}</span>
                                     </a>
                                 </li>
                             @endforeach
@@ -956,6 +1009,7 @@
             </div>
         </div>
     </nav>
+    </header>
 
     <!-- CONTENT -->
     <main>

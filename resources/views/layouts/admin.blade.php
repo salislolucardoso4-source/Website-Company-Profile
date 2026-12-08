@@ -23,31 +23,44 @@
     <!-- FontAwesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+    @php
+        $themePrimary   = \App\Models\Setting::get('theme_primary', '#f97316');
+        $themeSecondary = \App\Models\Setting::get('theme_secondary', '#ea580c');
+        $themeDark      = \App\Models\Setting::get('theme_dark', '#9a3412');
+        $themeSoft      = \App\Models\Setting::get('theme_soft', '#fff7ed');
+        $hexToRgbAdmin = function ($hex) {
+            $hex = ltrim((string) $hex, '#');
+            if (strlen($hex) !== 6) return '249, 115, 22';
+            return hexdec(substr($hex, 0, 2)) . ', ' . hexdec(substr($hex, 2, 2)) . ', ' . hexdec(substr($hex, 4, 2));
+        };
+        $themePrimaryRgb   = $hexToRgbAdmin($themePrimary);
+        $themeSecondaryRgb = $hexToRgbAdmin($themeSecondary);
+    @endphp
     <style>
         :root {
             --sidebar-width: 268px;
-            /* Dominant Orange & Crisp White Palette */
-            --primary: #f97316;
-            --primary-deep: #ea580c;
-            --primary-dark: #c2410c;
-            --primary-soft: #fff7ed;
-            --primary-tint: #ffedd5;
+            /* Dynamic Theme Palette (Managed via Appearance & Branding) */
+            --primary: {{ $themePrimary }};
+            --primary-deep: {{ $themeSecondary }};
+            --primary-dark: {{ $themeDark }};
+            --primary-soft: {{ $themeSoft }};
+            --primary-tint: {{ $themeSoft }};
             --bg-sidebar: #ffffff;
-            --bg-body: #fffaf5;
+            --bg-body: {{ $themeSoft }};
             --bg-card: #ffffff;
-            --border-color: rgba(249, 115, 22, 0.16);
-            --border-subtle: #f1e6dc;
+            --border-color: rgba({{ $themePrimaryRgb }}, 0.16);
+            --border-subtle: rgba({{ $themePrimaryRgb }}, 0.16);
             --text-main: #1c1917;
             --text-secondary: #44403c;
             --text-muted: #78716c;
 
-            /* Override Bootstrap 5 Primary & Info to Dominant Orange */
-            --bs-primary: #f97316;
-            --bs-primary-rgb: 249, 115, 22;
-            --bs-info: #ea580c;
-            --bs-info-rgb: 234, 88, 12;
-            --bs-link-color: #ea580c;
-            --bs-link-hover-color: #c2410c;
+            /* Override Bootstrap 5 Primary & Info Dynamically */
+            --bs-primary: {{ $themePrimary }};
+            --bs-primary-rgb: {{ $themePrimaryRgb }};
+            --bs-info: {{ $themeSecondary }};
+            --bs-info-rgb: {{ $themeSecondaryRgb }};
+            --bs-link-color: {{ $themeSecondary }};
+            --bs-link-hover-color: {{ $themeDark }};
         }
 
         /* Fix non-standard Bootstrap opacity utilities used across admin views */
@@ -71,7 +84,7 @@
             color: var(--text-main);
             min-height: 100vh;
             display: flex;
-            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         /* ================= SIDEBAR (CRISP WHITE + ORANGE ACCENT) ================= */
@@ -553,6 +566,20 @@
             .admin-header { padding: 12px 16px; }
             .header-search-wrap { display: none; }
         }
+        /* Dynamic Theme Overrides for Admin Gradients & Accents */
+        .sidebar-brand-icon, .sidebar-link.active, .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%) !important;
+            border-color: var(--primary-deep) !important;
+        }
+        .btn-primary:hover { background: linear-gradient(135deg, var(--primary-deep) 0%, var(--primary-dark) 100%) !important; }
+        .sidebar-link:hover { color: var(--primary-deep); background: var(--primary-soft); border-color: var(--border-color); }
+        .sidebar-link:hover i { color: var(--primary); }
+        .stat-card-modern::before { background: linear-gradient(90deg, var(--primary), var(--primary-deep)); }
+        .stat-card-modern:hover { border-color: var(--primary); }
+        .table-dark-custom thead th { background: var(--primary-soft) !important; color: var(--primary-dark) !important; border-bottom-color: var(--border-color) !important; }
+        .btn-outline-info { border-color: var(--primary) !important; color: var(--primary-deep) !important; }
+        .btn-outline-info:hover { background: var(--primary) !important; color: #ffffff !important; }
+        .exec-welcome-card { background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-deep) 52%, var(--primary) 100%) !important; }
     </style>
     @stack('styles')
 </head>
